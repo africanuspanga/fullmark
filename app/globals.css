@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fullmark brand palette */
+  --color-brand: #0dbac1;
+  --color-brand-dark: #0a9ba1;
+  --color-brand-deep: #07777c;
+  --color-brand-light: #dff6f7;
+  --color-leaf: #6eaf47;
+  --color-leaf-dark: #5a9538;
+  --color-leaf-light: #edf6e6;
+  --color-ink: #0a1112;
+  --color-ink-soft: #43555a;
+  --color-charcoal: #14191a;
+  --color-mist: #f6fafa;
+  --color-line: #e3edee;
+
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-marquee: marquee 45s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-float {
+    animation: none;
+  }
+}
+
+body {
+  @apply bg-white text-ink antialiased;
+}
+
+::selection {
+  background-color: var(--color-brand);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Numbered headline treatment for process steps */
+.text-stroke {
+  -webkit-text-stroke: 1.5px var(--color-line);
+  color: transparent;
+}
