@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Branding, Printing and Advertising Services",
   description:
     "Fullmark Solutions provides everything organizations need to design, produce, display and distribute their brand — branding, graphic design, printing, advertising, events, merchandise and more.",
-  alternates: { canonical: "/services" },
+  alternates: { canonical: "/services/" },
 };
 
 export default function ServicesPage() {

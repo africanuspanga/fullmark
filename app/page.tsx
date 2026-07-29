@@ -35,7 +35,6 @@ import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
 import { CtaBand } from "@/components/cta-band";
-import { CertificatesSection } from "@/components/certificates";
 import { Testimonials } from "@/components/testimonials";
 import { ButtonLink } from "@/components/ui/button";
 import { services } from "@/lib/services";
@@ -409,9 +408,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* Certificates */}
-      <CertificatesSection />
 
       {/* Closing CTA */}
       <CtaBand

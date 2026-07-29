@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Portfolio | Our Work in the Real World",
   description:
     "Explore Fullmark Solutions capabilities across branding, advertising, printing, events, signage and promotional production in Tanzania.",
-  alternates: { canonical: "/portfolio" },
+  alternates: { canonical: "/portfolio/" },
 };
 
 const items: PortfolioItem[] = [

@@ -38,6 +38,20 @@
       transform: translateY(-10px);
     }
   }
+
+  /* Hero entrance. Driven by CSS rather than JS so above-the-fold content
+     paints with the stylesheet instead of waiting for hydration. */
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 html {
@@ -49,7 +63,8 @@ html {
     scroll-behavior: auto;
   }
   .animate-marquee,
-  .animate-float {
+  .animate-float,
+  .animate-fade-up {
     animation: none;
   }
 }

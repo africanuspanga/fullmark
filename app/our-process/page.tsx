@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Our Process | From Brief to Completion",
   description:
     "Fullmark Solutions manages every project through a clear seven-stage process: consultation, creative design, client approval, production, installation, handover and after-sales support.",
-  alternates: { canonical: "/our-process" },
+  alternates: { canonical: "/our-process/" },
 };
 
 const stages = [

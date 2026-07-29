@@ -1,25 +1,15 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { waLink } from "@/lib/site";
 import { Marquee } from "@/components/marquee";
 import { services } from "@/lib/services";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, delay: 0.15 * i, ease: [0.21, 0.47, 0.32, 0.98] as const },
-  }),
-};
+// Staggered entrance, CSS-only. The hero is the LCP element, so it must not
+// depend on JavaScript hydration to become visible.
+const stagger = ["[animation-delay:0ms]", "[animation-delay:150ms]", "[animation-delay:300ms]", "[animation-delay:450ms]"];
 
 export function Hero() {
-  const reduce = useReducedMotion();
-
   return (
     <section className="relative flex min-h-svh flex-col justify-end overflow-hidden bg-ink">
       {/* Background video (desktop) / gradient (mobile) */}
@@ -27,6 +17,7 @@ export function Hero() {
         <video
           className="hidden size-full object-cover md:block"
           src="/hero.mp4"
+          poster="/hero-poster.jpg"
           autoPlay
           muted
           loop
@@ -43,46 +34,31 @@ export function Hero() {
 
       {/* Content */}
       <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-start justify-center px-4 pt-40 pb-16 sm:px-6 lg:px-8">
-        <motion.p
-          custom={0}
-          initial={reduce ? false : "hidden"}
-          animate="visible"
-          variants={fadeUp}
-          className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold tracking-widest text-white uppercase backdrop-blur-sm sm:text-sm"
+        <p
+          className={`animate-fade-up ${stagger[0]} mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold tracking-widest text-white uppercase backdrop-blur-sm sm:text-sm`}
         >
           <span className="size-2 rounded-full bg-brand" />
           Complete Branding &amp; Advertising Solutions
-        </motion.p>
+        </p>
 
-        <motion.h1
-          custom={1}
-          initial={reduce ? false : "hidden"}
-          animate="visible"
-          variants={fadeUp}
-          className="max-w-4xl font-display text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-8xl"
+        {/* Headline is fluid below sm so "Brand Bigger" stays on one line down to 320px. */}
+        <h1
+          className={`animate-fade-up ${stagger[1]} max-w-4xl font-display text-[clamp(2.5rem,12.5vw,3rem)] font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-8xl`}
         >
-          Your Brand.{" "}
-          <span className="bg-gradient-to-r from-brand to-leaf bg-clip-text text-transparent">
-            Everywhere.
+          Think Big,{" "}
+          <span className="block bg-gradient-to-r from-brand to-leaf bg-clip-text text-transparent">
+            Brand Bigger
           </span>
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          custom={2}
-          initial={reduce ? false : "hidden"}
-          animate="visible"
-          variants={fadeUp}
-          className="mt-6 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl"
+        <p
+          className={`animate-fade-up ${stagger[2]} mt-6 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl`}
         >
-          Branding, printing and advertising that make Tanzanian businesses impossible to ignore.
-        </motion.p>
+          Branding, printing and advertising that make businesses impossible to ignore.
+        </p>
 
-        <motion.div
-          custom={3}
-          initial={reduce ? false : "hidden"}
-          animate="visible"
-          variants={fadeUp}
-          className="mt-10 flex flex-wrap items-center gap-4"
+        <div
+          className={`animate-fade-up ${stagger[3]} mt-10 flex flex-wrap items-center gap-4`}
         >
           <Link
             href="/request-a-quote"
@@ -108,7 +84,7 @@ export function Hero() {
             </span>
             Chat on WhatsApp
           </a>
-        </motion.div>
+        </div>
       </div>
 
       {/* Bottom marquee */}

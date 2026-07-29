@@ -6,13 +6,13 @@ import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { ContactForm } from "@/components/contact-form";
 import { Faq, type FaqItem } from "@/components/faq";
-import { site, waLink } from "@/lib/site";
+import { site, openingHours, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Fullmark Solutions | Request a Branding Quote",
   description:
     "Contact Fullmark Solutions in Dar es Salaam for branding, advertising, printing, event production, promotional materials and visual-communication services.",
-  alternates: { canonical: "/contact" },
+  alternates: { canonical: "/contact/" },
 };
 
 const faqItems: FaqItem[] = [
@@ -93,15 +93,38 @@ const contactCards = [
   {
     icon: Clock,
     title: "Working hours",
-    lines: ["Mon–Sat: contact us to confirm", "Sundays & holidays: by appointment"],
+    lines: openingHours.map((slot) => `${slot.days}: ${slot.time}`),
     href: null,
     cta: null,
   },
 ];
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
+
+const contactJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  url: `${site.url}/contact/`,
+  name: "Contact Fullmark Solutions",
+  about: { "@id": `${site.url}/#organization` },
+};
+
 export default function ContactPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([faqJsonLd, contactJsonLd]) }}
+      />
+
       <PageHero
         eyebrow="Contact Us"
         title="Let's Make Your Brand Stand Out"

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, MapPin, Phone, Globe } from "lucide-react";
-import { site, waLink } from "@/lib/site";
+import { Clock, Mail, MapPin, Phone, Globe } from "lucide-react";
+import { site, openingHours, waLink } from "@/lib/site";
 
 const companyLinks = [
   { label: "About Us", href: "/about" },
@@ -106,7 +106,17 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <Globe className="mt-0.5 size-4 shrink-0 text-brand" />
-                www.fullmarksolutions.co.tz
+                {site.domainDisplay}
+              </li>
+              <li className="flex items-start gap-3">
+                <Clock className="mt-0.5 size-4 shrink-0 text-brand" />
+                <span>
+                  {openingHours.map((slot) => (
+                    <span key={slot.days} className="block">
+                      {slot.days}: {slot.time}
+                    </span>
+                  ))}
+                </span>
               </li>
             </ul>
           </div>
@@ -115,7 +125,7 @@ export function Footer() {
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
           <p className="text-sm text-white/40">© 2026 Fullmark Solutions. All rights reserved.</p>
           <p className="font-display text-sm font-semibold text-white/60">
-            Your Brand. <span className="text-brand">Everywhere.</span>
+            Think Big, <span className="text-brand">Brand Bigger</span>
           </p>
         </div>
       </div>

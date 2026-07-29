@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   title: "Industries We Serve",
   description:
     "Fullmark Solutions delivers branding, printing and advertising solutions adapted to corporate, government, NGO, financial, education, healthcare, retail and FMCG environments across Tanzania.",
-  alternates: { canonical: "/industries" },
+  alternates: { canonical: "/industries/" },
 };
 
 const industries = [

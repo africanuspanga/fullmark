@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  // Keep 404s out of the index, and don't let them inherit the homepage canonical.
+  robots: { index: false, follow: true },
+  alternates: {},
+};
 
 export default function NotFound() {
   return (

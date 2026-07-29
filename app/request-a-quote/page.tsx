@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Request a Quote",
   description:
     "Share your branding, printing or advertising project details and the Fullmark Solutions team will contact you with the appropriate next steps.",
-  alternates: { canonical: "/request-a-quote" },
+  alternates: { canonical: "/request-a-quote/" },
 };
 
 const promises = [

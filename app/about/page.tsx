@@ -14,13 +14,12 @@ import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
 import { CtaBand } from "@/components/cta-band";
-import { CertificatesSection } from "@/components/certificates";
 
 export const metadata: Metadata = {
   title: "About Fullmark Solutions | Branding and Advertising Company",
   description:
     "Fullmark Solutions is a full-service branding, advertising and visual-communication company in Dar es Salaam, Tanzania, helping organizations build powerful and memorable brands.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: "/about/" },
 };
 
 const completeItems = [
@@ -186,9 +185,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* Licensed & registered */}
-      <CertificatesSection />
 
       <CtaBand />
     </>
